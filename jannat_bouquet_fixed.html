@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050208">
+<title>I Love You Jannat 💗</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;background:#050208;overflow-x:hidden}
+body{font-family:Georgia,'Times New Roman',serif;color:#ffd8e8}
+.scene{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:16px 8px 26px;background:radial-gradient(ellipse at 50% 47%,#321020 0%,#100711 42%,#030205 78%)}
+.scene:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 90%,#ff5b9a22,transparent 28%),radial-gradient(circle at 50% 35%,#ffb34712,transparent 42%);pointer-events:none}
+.floor{position:absolute;bottom:7%;left:5%;width:90%;height:2px;background:#ff9cbd;box-shadow:0 0 12px #ff4d9a,0 0 35px #ff4d9a;opacity:.75}
+.bouquet{position:relative;width:min(96vw,560px);height:min(91svh,850px);min-height:600px;z-index:2}
+.glow{position:absolute;inset:12% 5% 19%;border-radius:50%;background:#ff8a3d12;filter:blur(35px)}
+.flowers{position:absolute;left:50%;top:5%;width:100%;height:58%;transform:translateX(-50%)}
+.stem{position:absolute;bottom:0;left:50%;height:56%;width:4px;background:linear-gradient(90deg,#314a25,#9aab42,#354b26);border-radius:50%;transform-origin:bottom;box-shadow:0 0 6px #9cb45b55}
+.stem.s1{transform:rotate(-30deg);height:52%}.stem.s2{transform:rotate(-15deg);height:63%}.stem.s3{transform:rotate(15deg);height:62%}.stem.s4{transform:rotate(30deg);height:50%}.stem.s5{transform:rotate(2deg);height:58%}
+.leaf{position:absolute;width:47px;height:20px;background:linear-gradient(135deg,#9ab94c,#294b25 70%);border-radius:100% 0 100% 0;transform-origin:0 50%;box-shadow:inset 0 1px 3px #e2ef8a66}
+.leaf:after{content:"";position:absolute;left:5px;top:10px;width:38px;height:1px;background:#d5df8066;transform:rotate(-12deg)}
+.flower{position:absolute;width:clamp(94px,24vw,142px);aspect-ratio:1;transform:translate(-50%,-50%);filter:drop-shadow(0 7px 9px #0009);animation:sway 5s ease-in-out infinite;transform-origin:50% 85%}
+.flower:nth-child(2n){animation-delay:-2s}
+.flower svg{width:100%;height:100%;overflow:visible}
+.petal{stroke:#ffd5aa66;stroke-width:1.2}
+.center{fill:#d88a19;stroke:#ffe58c;stroke-width:3}
+.f1{left:50%;top:18%;width:clamp(115px,29vw,158px)}
+.f2{left:29%;top:42%;width:clamp(102px,26vw,145px)}
+.f3{left:72%;top:42%;width:clamp(102px,26vw,145px)}
+.f4{left:36%;top:68%;width:clamp(95px,24vw,132px)}
+.f5{left:65%;top:68%;width:clamp(95px,24vw,132px)}
+.f6{left:50%;top:49%;width:clamp(108px,27vw,150px)}
+.smallflowers{position:absolute;inset:12% 3% 0;pointer-events:none}
+.tiny{position:absolute;width:6px;height:6px;background:#fff1d5;border-radius:50%;box-shadow:0 0 7px #fff4d5}
+.wrap{position:absolute;left:50%;top:39%;width:108%;height:46%;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 12px 12px #0009)}
+.flowers{z-index:4}
+.wrap svg{width:100%;height:100%;overflow:visible}
+.bow{position:absolute;left:50%;top:70%;width:48%;height:15%;transform:translateX(-50%);z-index:5}
+.loop{position:absolute;top:4%;width:43%;height:54%;border:6px solid #ff75a8;border-radius:80% 20% 70% 25%;background:linear-gradient(145deg,#ffb3cb,#e92e78 58%,#a90e50);box-shadow:inset 2px 3px 8px #ffe1edaa,0 0 13px #ff4d94}
+.loop.left{left:1%;transform:rotate(12deg)}.loop.right{right:1%;transform:scaleX(-1) rotate(12deg)}
+.knot{position:absolute;left:50%;top:14%;width:15%;height:34%;transform:translateX(-50%);border-radius:9px;background:linear-gradient(90deg,#a80e50,#ff9cbd,#d51d65);box-shadow:0 0 10px #ff79a7}
+.tail{position:absolute;top:43%;width:19%;height:52%;border:5px solid #ed4b89;border-top:0;border-radius:0 0 55% 55%;filter:drop-shadow(0 0 5px #ff7aa8)}
+.tail.left{left:18%;transform:rotate(18deg)}.tail.right{right:18%;transform:rotate(-18deg)}
+.message{position:absolute;z-index:7;left:50%;top:88%;width:100%;transform:translateX(-50%);text-align:center;color:#ff83b4;text-shadow:0 0 5px #fff,0 0 13px #ff3f92,0 0 30px #ff3f92;line-height:1.05}
+.message .love{font-size:clamp(28px,7vw,46px);font-style:italic}
+.message .name{font-size:clamp(42px,11vw,70px);font-style:italic;font-weight:bold}
+.heart{color:#ff4e9b;text-shadow:0 0 10px #ff4e9b,0 0 24px #ff4e9b}
+.petal-fall{position:absolute;top:-10%;width:15px;height:23px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#ffb4c9,#f32f79);box-shadow:0 0 8px #ff5c9a88;z-index:6;animation:fall linear infinite;opacity:.9}
+.spark{position:absolute;width:4px;height:4px;background:#ffe4a3;border-radius:50%;box-shadow:0 0 8px 3px #ffb84d,0 0 20px #ff8b32;animation:twinkle 2s ease-in-out infinite}
+.spark:before,.spark:after{content:"";position:absolute;background:#ffe4a3;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 8px #ffb84d}
+.spark:before{width:1px;height:19px}.spark:after{height:1px;width:19px}
+@keyframes sway{0%,100%{rotate:-2deg}50%{rotate:2deg}}
+@keyframes fall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}10%{opacity:1}100%{transform:translate3d(var(--drift),115vh,0) rotate(680deg);opacity:0}}
+@keyframes twinkle{0%,100%{opacity:.25;scale:.65}50%{opacity:1;scale:1.25}}
+
+.intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 45%,#381027 0%,#100711 48%,#030205 100%);transition:opacity .65s ease,visibility .65s ease}
+.intro.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.question{font-size:clamp(34px,9vw,58px);font-style:italic;color:#ff8fbd;text-shadow:0 0 8px #ff4d9a,0 0 24px #ff4d9a;}
+.answers{display:flex;gap:18px;align-items:center;justify-content:center}
+.answer{min-width:112px;padding:13px 26px;border:1px solid #ff8ab7;border-radius:999px;background:linear-gradient(135deg,#ff8fba,#d92c75);color:white;font-size:20px;font-weight:bold;box-shadow:0 0 16px #ff4d9a88;cursor:pointer}
+.answer.no{background:transparent;color:#ffd6e5;border-color:#b85a83;box-shadow:none}
+.answer:active{transform:scale(.96)}
+.no-note{min-height:24px;color:#ffc4da;font-size:15px}
+.bouquet.revealed{animation:reveal .9s ease both}
+@keyframes reveal{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+
+@media(max-height:680px){.bouquet{height:680px;transform:scale(.83);transform-origin:center center}.scene{min-height:100svh;overflow-y:auto}}
+
+/* Opening question screen inspired by the supplied video */
+#intro{position:fixed;inset:0;z-index:50;background:#fff;display:flex;align-items:center;justify-content:center;color:#111;font-family:Arial,sans-serif;overflow:hidden}
+.intro-card{width:min(88vw,420px);min-height:390px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px 16px}
+.bears{width:min(66vw,240px);height:170px;position:relative}
+.bears svg{width:100%;height:100%;overflow:visible}
+.question{font-size:clamp(21px,5.5vw,28px);font-weight:700;color:#161616;margin-top:0}
+.choice-row{display:flex;gap:14px;align-items:center;justify-content:center;min-height:46px;width:100%;position:relative}
+.choice{border:0;border-radius:999px;padding:11px 25px;background:#f45b9b;color:white;font-size:15px;font-weight:700;box-shadow:0 3px 0 #d83f7e;cursor:pointer;min-width:68px}
+.choice.no{background:#f7a2c4;box-shadow:0 3px 0 #df7ba2;color:#fff}
+#answer{font-size:20px;font-weight:700;color:#e94f91;min-height:30px}
+#success{display:none;flex-direction:column;align-items:center;gap:14px}
+#success svg{width:220px;height:170px}
+#success p{font-size:22px;font-weight:700;color:#171717;margin:0}
+.big-heart{font-size:62px;color:#f04b8e;animation:heartpop .8s ease-in-out infinite alternate}
+@keyframes heartpop{from{transform:scale(.8)}to{transform:scale(1.18)}}
+#scene{display:none}
+</style>
+</head>
+<body>
+
+<div id="intro">
+ <div class="intro-card" id="questionCard">
+  <div class="bears" aria-hidden="true">
+   <svg viewBox="0 0 260 180">
+    <g stroke="#29221f" stroke-width="2.4" stroke-linejoin="round">
+     <g transform="translate(18 28)">
+      <circle cx="48" cy="24" r="17" fill="#b8794d"/><circle cx="91" cy="24" r="17" fill="#b8794d"/>
+      <ellipse cx="70" cy="75" rx="55" ry="58" fill="#c98b5c"/>
+      <ellipse cx="70" cy="91" rx="30" ry="34" fill="#f5d8bd"/>
+      <circle cx="52" cy="68" r="4" fill="#241b18"/><circle cx="88" cy="68" r="4" fill="#241b18"/>
+      <ellipse cx="70" cy="81" rx="8" ry="6" fill="#4b3025"/><path d="M62 91q8 9 16 0" fill="none"/>
+      <ellipse cx="27" cy="103" rx="16" ry="24" fill="#c98b5c"/><ellipse cx="113" cy="103" rx="16" ry="24" fill="#c98b5c"/>
+      <path d="M62 35q8-8 16 0" fill="none" stroke="#f5d8bd" stroke-width="5"/>
+     </g>
+     <g transform="translate(126 12) scale(.83)">
+      <circle cx="48" cy="24" r="17" fill="#ead6c5"/><circle cx="91" cy="24" r="17" fill="#ead6c5"/>
+      <ellipse cx="70" cy="75" rx="55" ry="58" fill="#f0dfcf"/>
+      <ellipse cx="70" cy="91" rx="30" ry="34" fill="#fff5eb"/>
+      <circle cx="52" cy="68" r="4" fill="#241b18"/><circle cx="88" cy="68" r="4" fill="#241b18"/>
+      <ellipse cx="70" cy="81" rx="8" ry="6" fill="#4b3025"/><path d="M62 91q8 9 16 0" fill="none"/>
+      <ellipse cx="27" cy="103" rx="16" ry="24" fill="#f0dfcf"/><ellipse cx="113" cy="103" rx="16" ry="24" fill="#f0dfcf"/>
+      <path d="M59 36q11-8 22 0" fill="none" stroke="#f18ab2" stroke-width="7"/>
+     </g>
+     <path d="M115 76q14-15 28 0q-14 18-28 0" fill="#f35b9c" stroke="none"/>
+    </g>
+    <path d="M120 5c-12-14-29 5 0 24c29-19 12-38 0-24" fill="#f45b9b"/>
+   </svg>
+  </div>
+  <div class="question">Do you love me?</div>
+  <div class="choice-row">
+   <button class="choice" id="yesBtn">YES</button>
+   <button class="choice no" id="noBtn">NO</button>
+  </div>
+  <div id="answer"></div>
+ </div>
+ <div id="success">
+  <div class="big-heart">♥</div>
+  <svg viewBox="0 0 240 170" aria-hidden="true">
+   <g stroke="#30231e" stroke-width="2.5">
+    <ellipse cx="82" cy="91" rx="48" ry="52" fill="#c98b5c"/>
+    <circle cx="47" cy="48" r="16" fill="#c98b5c"/><circle cx="116" cy="48" r="16" fill="#c98b5c"/>
+    <ellipse cx="82" cy="108" rx="26" ry="29" fill="#f5d8bd"/>
+    <circle cx="66" cy="83" r="4" fill="#211"/><circle cx="98" cy="83" r="4" fill="#211"/>
+    <ellipse cx="82" cy="95" rx="7" ry="5" fill="#4b3025"/>
+    <ellipse cx="155" cy="87" rx="43" ry="48" fill="#f0dfcf"/>
+    <circle cx="125" cy="48" r="15" fill="#f0dfcf"/><circle cx="184" cy="48" r="15" fill="#f0dfcf"/>
+    <ellipse cx="155" cy="103" rx="24" ry="26" fill="#fff5eb"/>
+    <circle cx="141" cy="79" r="3.5" fill="#211"/><circle cx="169" cy="79" r="3.5" fill="#211"/>
+    <path d="M110 111q26-33 52 0" fill="none" stroke="#f18ab2" stroke-width="9"/>
+    <path d="M111 111q24 23 49 0" fill="none" stroke="#f18ab2" stroke-width="8"/>
+   </g>
+   <path d="M118 19c-10-13-25 4 0 22c25-18 10-35 0-22" fill="#f45b9b"/>
+  </svg>
+  <p>I knew it! 😍</p>
+ </div>
+</div>
+
+<div class="scene" id="scene" style="display:none">
+
+ <div class="floor"></div>
+ <div class="bouquet" id="bouquet" style="opacity:0;visibility:hidden">
+  <div class="glow"></div>
+  <div class="flowers">
+   <div class="stem s1"><i class="leaf" style="top:25%;left:-35px;transform:rotate(22deg)"></i></div>
+   <div class="stem s2"><i class="leaf" style="top:42%;left:0;transform:rotate(-35deg)"></i></div>
+   <div class="stem s3"><i class="leaf" style="top:35%;left:-35px;transform:rotate(20deg)"></i></div>
+   <div class="stem s4"><i class="leaf" style="top:30%;left:0;transform:rotate(-30deg)"></i></div>
+   <div class="stem s5"><i class="leaf" style="top:53%;left:-35px;transform:rotate(18deg)"></i></div>
+   <div class="flower f1"><svg viewBox="0 0 120 120"><defs><linearGradient id="orange" x2="0" y2="1"><stop stop-color="#ffb15a"/><stop offset="1" stop-color="#e94a16"/></linearGradient></defs><g transform="translate(60 60)"><g fill="url(#orange)" class="petal"><ellipse cy="-27" rx="16" ry="32"/><ellipse cy="-27" rx="16" ry="32" transform="rotate(45)"/><ellipse cy="-27" rx="16" ry="32" transform="rotate(90)"/><ellipse cy="-27" rx="16" ry="32" transform="rotate(135)"/><ellipse cy="-27" rx="16" ry="32" transform="rotate(180)"/><ellipse cy="-27" rx="16" ry="32" transform="rotate(225)"/><ellipse cy="-27" rx="16" ry="32" transform="rotate(270)"/><ellipse cy="-27" rx="16" ry="32" transform="rotate(315)"/></g><circle r="13" class="center"/><g fill="#ffe68a"><circle cx="-4" cy="-3" r="2"/><circle cx="5" cy="-4" r="2"/><circle cy="5" r="2"/><circle cx="-6" cy="5" r="2"/><circle cx="2" cy="1" r="2"/></g></g></svg></div>
+   <div class="flower f2"><svg viewBox="0 0 120 120"><g transform="translate(60 60)" fill="#f58b91" class="petal"><ellipse cy="-27" rx="17" ry="32"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(45)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(90)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(135)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(180)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(225)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(270)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(315)"/><circle r="13" class="center"/></g></svg></div>
+   <div class="flower f3"><svg viewBox="0 0 120 120"><g transform="translate(60 60)" fill="#f68f9c" class="petal"><ellipse cy="-27" rx="17" ry="32"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(45)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(90)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(135)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(180)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(225)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(270)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(315)"/><circle r="13" class="center"/></g></svg></div>
+   <div class="flower f4"><svg viewBox="0 0 120 120"><g transform="translate(60 60)" fill="#f16a36" class="petal"><ellipse cy="-27" rx="17" ry="32"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(45)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(90)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(135)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(180)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(225)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(270)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(315)"/><circle r="13" class="center"/></g></svg></div>
+   <div class="flower f5"><svg viewBox="0 0 120 120"><g transform="translate(60 60)" fill="#f06e7e" class="petal"><ellipse cy="-27" rx="17" ry="32"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(45)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(90)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(135)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(180)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(225)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(270)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(315)"/><circle r="13" class="center"/></g></svg></div>
+   <div class="flower f6"><svg viewBox="0 0 120 120"><g transform="translate(60 60)" fill="#fff0d9" class="petal"><ellipse cy="-27" rx="17" ry="32"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(45)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(90)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(135)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(180)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(225)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(270)"/><ellipse cy="-27" rx="17" ry="32" transform="rotate(315)"/><circle r="13" class="center"/></g></svg></div>
+   <div class="smallflowers" id="smallflowers"></div>
+  </div>
+  <div class="wrap"><svg viewBox="0 0 520 340"><defs><linearGradient id="paper" x2="1" y2="1"><stop stop-color="#ffe5dc" stop-opacity=".9"/><stop offset=".55" stop-color="#e9b4b8" stop-opacity=".5"/><stop offset="1" stop-color="#fff1dc" stop-opacity=".75"/></linearGradient></defs><path d="M260 20 L28 65 Q60 190 260 320 Q460 190 492 65Z" fill="url(#paper)" stroke="#ffc18d" stroke-width="3"/><path d="M260 22 L8 115 Q80 245 260 310 Q440 245 512 115 L260 22Z" fill="#f9c5c7" fill-opacity=".23" stroke="#ffe2c9" stroke-width="3"/><path d="M260 35 L65 180 L260 300 L455 180Z" fill="none" stroke="#fff0db" stroke-opacity=".65" stroke-width="2"/><path d="M260 35 Q215 190 260 320 M260 35 Q305 190 260 320" fill="none" stroke="#fff2dc" stroke-opacity=".45" stroke-width="2"/></svg></div>
+  <div class="bow"><div class="loop left"></div><div class="loop right"></div><div class="tail left"></div><div class="tail right"></div><div class="knot"></div></div>
+  <div class="message"><div class="love">I Love You</div><div class="name">Jannat <span class="heart">♥</span></div></div>
+ </div>
+</div>
+<script>
+const scene=document.getElementById('scene');
+const intro=document.getElementById('intro');
+const bouquet=document.getElementById('bouquet');
+for(let i=0;i<24;i++){let p=document.createElement('i');p.className='petal-fall';p.style.left=(Math.random()*100)+'%';p.style.animationDuration=(7+Math.random()*10)+'s';p.style.animationDelay=(-Math.random()*16)+'s';p.style.setProperty('--drift',((Math.random()-.5)*180)+'px');p.style.transform='scale('+(0.55+Math.random()*.8)+')';scene.appendChild(p)}
+for(let i=0;i<34;i++){let s=document.createElement('i');s.className='spark';s.style.left=(4+Math.random()*92)+'%';s.style.top=(8+Math.random()*85)+'%';s.style.animationDelay=(-Math.random()*3)+'s';s.style.scale=(.5+Math.random()*1.2);scene.appendChild(s)}
+const small=document.getElementById('smallflowers');
+for(let i=0;i<28;i++){let t=document.createElement('i');t.className='tiny';t.style.left=(8+Math.random()*84)+'%';t.style.top=(10+Math.random()*75)+'%';small.appendChild(t)}
+
+const introScreen=document.getElementById('intro');
+const questionCard=document.getElementById('questionCard');
+const successScreen=document.getElementById('success');
+const yesBtn=document.getElementById('yesBtn');
+const noBtn=document.getElementById('noBtn');
+const answer=document.getElementById('answer');
+let noCount=0;
+noBtn.addEventListener('click',()=>{
+ noCount++;
+ answer.textContent = noCount === 1 ? 'Are you sure? 🥺' : 'You can choose either one 💗';
+ // Playful movement, but it stops after a few tries so NO remains usable.
+ if(noCount <= 3){
+  const row=document.querySelector('.choice-row');
+  const maxX=Math.max(0,row.clientWidth-noBtn.offsetWidth);
+  const maxY=42;
+  noBtn.style.position='relative';
+  noBtn.style.left=(Math.random()*maxX-maxX/2)+'px';
+  noBtn.style.top=(Math.random()*maxY-maxY/2)+'px';
+ }
+});
+yesBtn.addEventListener('click',()=>{
+ questionCard.style.display='none';
+ successScreen.style.display='flex';
+ setTimeout(()=>{
+  introScreen.style.display='none';
+  const scene = document.getElementById('scene');
+  const bouquet = document.getElementById('bouquet');
+  scene.style.display='flex';
+  bouquet.style.visibility='visible';
+  bouquet.style.opacity='1';
+  bouquet.classList.add('revealed');
+ },1600);
+});
+
+</script>
+</body></html>
